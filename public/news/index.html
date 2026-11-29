@@ -137,13 +137,24 @@ nav.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
 nav.tabs .kakao{margin-left:auto;align-self:center;flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fee500;color:#3a1d1d;white-space:nowrap}
 nav.tabs .kakao:hover{filter:brightness(.96)}
 nav.tabs .kakao .short{display:none}
+nav.tabs .kakao{display:inline-flex;align-items:center;gap:4px}
+nav.tabs .kakao .off::before{content:". "}
+nav.tabs .kakao .off{font-weight:500}
+/* 폭이 좁으면 두 줄로: 위 '…만나요', 아래 작게 '휴일은 쉽니다' */
+@media (max-width:860px){
+  nav.tabs .kakao{border-radius:14px;padding:4px 12px;line-height:1.25}
+  nav.tabs .kakao .ktxt{display:inline-flex;flex-direction:column;align-items:flex-start}
+  nav.tabs .kakao .off::before{content:none}
+  nav.tabs .kakao .off{font-size:11px;opacity:.8}
+}
 @media (max-width:420px){
-  nav.tabs .kakao .short{display:none !important}
+  nav.tabs .kakao{padding:4px 9px}
+  nav.tabs .kakao .off{font-size:10px}
   nav.tabs .wrap{padding:0 16px;gap:0}
   nav.tabs button{padding:13px 7px !important;font-size:14px !important}
 }
 @media (max-width:560px){
-  nav.tabs .kakao{font-size:12px;padding:5px 10px}
+  nav.tabs .kakao{font-size:12px}
   nav.tabs .kakao .long{display:none} nav.tabs .kakao .short{display:inline}
   nav.tabs button{padding:13px 8px}
   nav.tabs button{padding:13px 10px;font-size:15px}
@@ -437,7 +448,7 @@ footer .ft-fb a:hover{color:var(--accent-ink);filter:brightness(1.1)}
 <nav class="tabs"><div class="wrap">
   <button data-view="today" class="on">오늘의 소식</button>
   <button data-view="archive">아카이브<small class="sub">그래프뷰·지도뷰</small></button>
-  <a class="kakao" id="kakao" href="#" target="_blank" rel="noopener">💬 <span class="long">매일 아침 카톡방에서 만나요</span><span class="short">카톡방</span></a>
+  <a class="kakao" id="kakao" href="#" target="_blank" rel="noopener">💬 <span class="ktxt"><span class="long">매일 아침 카톡방에서 만나요</span><span class="short">카톡방</span><span class="off">휴일은 쉽니다.</span></span></a>
 </div></nav>
 
 <main class="wrap">
@@ -1274,7 +1285,7 @@ document.addEventListener("click", async e=>{
 });
 if (KAKAO_URL) $("#kakao").href = KAKAO_URL;
 /* 바닥글: 버전 · 메일 복사 */
-const NEWS_VERSION = "v1.7.2(20261129)";
+const NEWS_VERSION = "v1.7.3(20261129)";
 $("#newsVer").textContent = NEWS_VERSION;
 $("#copyMail").onclick = async ()=>{
   const mail = "geoismyfault@gmail.com", b = $("#copyMail");
