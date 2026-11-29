@@ -139,7 +139,6 @@ nav.tabs .kakao:hover{filter:brightness(.96)}
 nav.tabs .kakao .short{display:none}
 nav.tabs .kakao{display:inline-flex;align-items:center;gap:4px}
 nav.tabs .kakao .off::before{content:". "}
-nav.tabs .kakao .off{font-weight:500}
 /* 폭이 좁으면 두 줄로: 위 '…만나요', 아래 작게 '휴일은 쉽니다' */
 @media (max-width:860px){
   nav.tabs .kakao{border-radius:14px;padding:4px 12px;line-height:1.25}
@@ -1285,7 +1284,7 @@ document.addEventListener("click", async e=>{
 });
 if (KAKAO_URL) $("#kakao").href = KAKAO_URL;
 /* 바닥글: 버전 · 메일 복사 */
-const NEWS_VERSION = "v1.7.3(20261129)";
+const NEWS_VERSION = "v1.7.4(20261129)";
 $("#newsVer").textContent = NEWS_VERSION;
 $("#copyMail").onclick = async ()=>{
   const mail = "geoismyfault@gmail.com", b = $("#copyMail");
